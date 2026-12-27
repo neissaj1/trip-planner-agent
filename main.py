@@ -24,3 +24,10 @@ def create_trip(trip: NewTrip) -> Trip:
             """,
             trip.model_dump(),
         ).fetchone()
+
+
+@app.get("/trips")
+def list_trips() -> list[Trip]:
+    """Return all saved trips, newest first."""
+    with connect() as conn:
+        return conn.execute("select * from trips order by created_at desc").fetchall()
