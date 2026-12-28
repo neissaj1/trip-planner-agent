@@ -34,6 +34,15 @@ Enter any city, number of days, interests, budget level, and pace. Get a day-by-
 - **LLM:** Gemini or Groq free tier (not decided yet), with Ollama as a local fallback
 - **Hosting:** Vercel and Render
 
+## Backend notes
+
+- **Database access:** the backend connects straight to Postgres as an admin role, so Supabase's row level security (RLS) doesn't limit it. Once there are accounts, the backend must make sure people can only see and change their own trips.
+- **Database changes:** each one is a numbered SQL script in `db/`, run once by hand on Supabase.
+- **Trip dates:** we don't store an end date. It's the start date plus the number of days, minus 1.
+- **Tests:** run `python -m pytest`. They use a temporary table, so real trips are never touched.
+- **Secrets:** don't open `.env` or print what's in it.
+- **Supabase Auth emails:** the built-in email service only sends about 2 per hour, so plan sign-up testing around that.
+
 ## Build order
 
 Finish each stage before starting the next.
